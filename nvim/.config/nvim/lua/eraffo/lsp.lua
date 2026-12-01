@@ -44,7 +44,15 @@ vim.api.nvim_create_autocmd('InsertEnter', {
     callback = function()
         local cmp = require('cmp')
         local luasnip = require('luasnip')
+        local context = require('cmp.config.context')
+        local default_enabled = require('cmp.config.default')().enabled
         cmp.setup({
+            -- No completion in comments, whether highlighted by Vim syntax or Treesitter.
+            enabled = function()
+                return default_enabled()
+                    and not context.in_syntax_group('Comment')
+                    and not context.in_treesitter_capture('comment')
+            end,
             formatting = { format = require('lspkind').cmp_format({ mode = 'symbol_text', maxwidth = 50 }) },
             snippet = { expand = function(args) luasnip.lsp_expand(args.body) end },
             sources = { { name = 'nvim_lsp' }, { name = 'luasnip' } },
