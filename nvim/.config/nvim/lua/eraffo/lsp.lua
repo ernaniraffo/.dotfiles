@@ -70,5 +70,9 @@ vim.api.nvim_create_autocmd('InsertEnter', {
                 ['<CR>'] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true }),
             },
         })
+        -- metal-analyzer doesn't complete local variables or parameters.
+        cmp.setup.filetype('metal', {
+            sources = { { name = 'nvim_lsp' }, { name = 'luasnip' }, { name = 'buffer' } },
+        })
     end,
 })
