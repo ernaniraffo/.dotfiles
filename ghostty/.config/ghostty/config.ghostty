@@ -17,3 +17,5 @@ keybind = unconsumed:home=scroll_to_top
 keybind = unconsumed:end=scroll_to_bottom
 # Otherwise each Page Up press jumps back to the bottom before scrolling.
 scroll-to-bottom = no-keystroke
+# Because of that, other keys don't jump back either; Down arrow still does.
+keybind = unconsumed:arrow_down=scroll_to_bottom
